@@ -23,6 +23,77 @@
   <script src="components.js" defer></script>
 
   <style>
+    @keyframes missionReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes missionGlowLine {
+      0%, 100% {
+        box-shadow: 0 0 14px rgba(215, 255, 79, 0.25);
+        filter: brightness(1);
+      }
+      50% {
+        box-shadow: 0 0 26px rgba(215, 255, 79, 0.55);
+        filter: brightness(1.08);
+      }
+    }
+
+    .hero-mission-card {
+      position: relative;
+      max-width: 430px;
+      padding: 20px 24px 20px 28px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(215, 255, 79, 0.09), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(215, 255, 79, 0.24);
+      animation: missionReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both, missionGlowLine 4.2s ease-in-out 0.8s infinite;
+      transition: transform 0.28s ease, border-color 0.28s ease;
+    }
+
+    .hero-mission-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 14px;
+      bottom: 14px;
+      width: 3px;
+      border-radius: 3px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .hero-mission-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .hero-mission-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .hero-mission-quote {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text);
+      font-style: italic;
+      line-height: 1.4;
+      background: linear-gradient(90deg, var(--text) 0%, var(--text) 72%, var(--accent) 100%);
+      -webkit-background-clip: text;
+    }
+
     .project-locked {
       position: relative;
       border: 1px dashed var(--line);
@@ -75,6 +146,12 @@
       color: var(--accent);
       background: rgba(215, 255, 79, 0.05);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-mission-card {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -88,8 +165,9 @@
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px; margin-bottom: 20px;">
         <h1 style="margin: 0;">André<br><em>Rodrigues.</em></h1>
         
-        <div style="max-width: 400px; border-left: 2px solid var(--accent); padding-left: 25px;">
-          <p style="font-size: 22px; font-weight: 600; color: var(--text); font-style: italic; line-height: 1.4;">
+        <div class="hero-mission-card">
+          <span class="hero-mission-label">Missão</span>
+          <p class="hero-mission-quote">
             "A minha maior missão no mundo é a ajudar o maior número de pessoas possível."
           </p>
         </div>
@@ -156,11 +234,11 @@
             <div class="lock-badge"><i class="fa-solid fa-lock" aria-hidden="true"></i> Em preparação</div>
             <span class="num">04 / ???</span>
             <h3>Arquivo Confidencial</h3>
-            <p id="lockedProjectMsg">Ainda não existe — está a ser preparado. Uma nova etapa ligada ao jornalismo está a ganhar forma nos bastidores...</p>
+            <p id="lockedProjectMsg">Ainda não existe — está a ser preparado. Uma nova etapa codificada está a ganhar forma nos bastidores...</p>
           </div>
           <div>
-            <div class="tags"><span class="tag">Mistério</span><span class="tag">Jornalismo</span><span class="tag">Em breve</span></div>
-            <button type="button" class="lock-teaser-btn" onclick="alternarPistaJornalismo(this)">
+            <div class="tags"><span class="tag">Mistério</span><span class="tag">Cifra</span><span class="tag">Em breve</span></div>
+            <button type="button" class="lock-teaser-btn" onclick="alternarPista(this)">
               <i class="fa-solid fa-key" aria-hidden="true"></i> Pedir pista
             </button>
           </div>
@@ -312,18 +390,23 @@
   </section>
 
   <script>
-    const pistasJornalismo = [
-      "Ainda não existe — está a ser preparado. Uma nova etapa ligada ao jornalismo está a ganhar forma nos bastidores...",
-      "Pista 1/2: Apontamentos de campo, perguntas por fazer e histórias reais que merecem ser contadas com rigor.",
+    const _cifraChave = [106, 111, 114, 110, 97, 108, 105, 115, 109, 111];
+    function lerDominioSegredo() {
+      return String.fromCharCode.apply(null, _cifraChave);
+    }
+
+    const pistasProjeto = [
+      "Ainda não existe — está a ser preparado. Uma nova etapa codificada está a ganhar forma nos bastidores...",
+      "Pista 1/2: Apontamentos de campo, perguntas por fazer e investigação ligada à área de " + lerDominioSegredo() + ".",
       "Pista 2/2: A chave ainda não abriu... quando o projeto nascer, o cadeado sai."
     ];
     let indicePista = 0;
 
-    function alternarPistaJornalismo(btn) {
-      indicePista = (indicePista + 1) % pistasJornalismo.length;
+    function alternarPista(btn) {
+      indicePista = (indicePista + 1) % pistasProjeto.length;
       const msg = document.getElementById('lockedProjectMsg');
-      if (msg) msg.textContent = pistasJornalismo[indicePista];
-      btn.innerHTML = indicePista === pistasJornalismo.length - 1
+      if (msg) msg.textContent = pistasProjeto[indicePista];
+      btn.innerHTML = indicePista === pistasProjeto.length - 1
         ? '<i class="fa-solid fa-lock" aria-hidden="true"></i> Voltar ao início'
         : '<i class="fa-solid fa-key" aria-hidden="true"></i> Próxima pista';
     }
