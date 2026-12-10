@@ -12,11 +12,12 @@
       overflow: hidden;
       border-radius: 16px;
       border: 1px solid var(--line);
-      max-height: 440px;
+      background: rgba(255, 255, 255, 0.02);
     }
     .sons-hero-media img {
       width: 100%;
-      height: 440px;
+      max-height: 440px;
+      height: auto;
       object-fit: cover;
       object-position: center 25%;
       display: block;
@@ -28,7 +29,7 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(10, 10, 12, 0.65);
     }
     .sons-carousel-track {
       display: flex;
@@ -36,21 +37,24 @@
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       scrollbar-width: none;
+      align-items: center;
     }
     .sons-carousel-track::-webkit-scrollbar {
       display: none;
     }
     .sons-carousel-slide {
       flex: 0 0 100%;
+      width: 100%;
       scroll-snap-align: start;
-      height: 340px;
-      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
     .sons-carousel-slide img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 25%;
+      max-height: 520px;
+      height: auto;
+      object-fit: contain;
       display: block;
     }
 
@@ -104,13 +108,11 @@
     }
 
     @media (max-width: 768px) {
-      .sons-hero-media,
       .sons-hero-media img {
-        height: 270px;
-        max-height: 270px;
+        max-height: 280px;
       }
-      .sons-carousel-slide {
-        height: 240px;
+      .sons-carousel-slide img {
+        max-height: 360px;
       }
     }
   </style>
