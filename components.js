@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }, 60);
 
-  // MENU (Estrutura original com AR., novas secções e centragem)
+  // MENU (Com a estrutura original AR., novas secções e centragem)
   const navHTML = `
   <nav aria-label="Navegação Principal" class="ar-nav-centered">
     <a class="brand" href="index.html">AR<span>.</span></a>
@@ -135,9 +135,6 @@ document.addEventListener("DOMContentLoaded", () => {
     <button onclick="document.getElementById('secretMessage').style.opacity='0'; setTimeout(()=>document.getElementById('secretMessage').style.pointerEvents='none', 300)" style="margin-top:20px; background:#000; color:#fff; border:none; padding:10px 20px; border-radius:999px; cursor:pointer; font-weight:bold;">Fantástico</button>
   </div>
   `;
-
-  // Remove qualquer <nav> duplicado antigo dentro do HTML antes de inserir o do components.js
-  document.querySelectorAll("nav").forEach(n => n.remove());
 
   document.body.insertAdjacentHTML("afterbegin", navHTML);
   document.body.insertAdjacentHTML("beforeend", shareHTML);
@@ -270,36 +267,4 @@ document.addEventListener("DOMContentLoaded", () => {
   const themeToggle = document.getElementById("themeToggle");
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
-      const isLight = document.body.getAttribute("data-theme") === "light";
-      document.body.setAttribute("data-theme", isLight ? "dark" : "light");
-    });
-  }
-
-  window.addEventListener("scroll", () => {
-    const btnTop = document.getElementById("backToTop");
-    const progressBar = document.getElementById("progressBar");
-    if (btnTop) btnTop.style.display = window.scrollY > 300 ? "flex" : "none";
-    if (progressBar) {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      progressBar.style.width = (winScroll / height) * 100 + "%";
-    }
-  });
-  document.getElementById("backToTop")?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-});
-
-// LEITOR DE TEXTO TTS
-window.toggleReader = function(btn, textElementId) {
-  const text = document.getElementById(textElementId).innerText;
-  if (window.speechSynthesis.speaking) {
-    window.speechSynthesis.cancel();
-    btn.innerHTML = '<i class="fa-solid fa-headphones"></i> Ouvir Artigo';
-    return;
-  }
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'pt-PT';
-  utterance.rate = 1.0;
-  utterance.onend = () => { btn.innerHTML = '<i class="fa-solid fa-headphones"></i> Ouvir Artigo'; };
-  window.speechSynthesis.speak(utterance);
-  btn.innerHTML = '<i class="fa-solid fa-stop"></i> Parar Leitura';
-};
+      const isLight = document.body.getAttribute("data-theme") === "light
