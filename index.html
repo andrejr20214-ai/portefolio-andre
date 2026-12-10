@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-PT">
+<html lang="pt-PT" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +12,7 @@
   <!-- Biblioteca Externa de Ícones (Font Awesome) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <!-- Open Graph Tags (Para partilha bonita nas Redes Sociais) -->
+  <!-- Open Graph Tags -->
   <meta property="og:title" content="André Rodrigues — Portefólio">
   <meta property="og:description" content="Estudante de História, comunicação, projetos digitais e cultura.">
   <meta property="og:image" content="https://via.placeholder.com/1200x630/d7ff4f/080808?text=Andre+Rodrigues+Portefolio">
@@ -23,6 +23,167 @@
   <script src="components.js" defer></script>
 
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section[id],
+    header[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* Menu de navegação superior */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(10, 10, 12, 0.82);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 11px;
+      border-radius: 999px;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: rgba(215, 255, 79, 0.09);
+      border-color: rgba(215, 255, 79, 0.35);
+    }
+
+    .nav-cta {
+      font-size: 13px;
+      font-weight: 700;
+      color: #09090b !important;
+      background: var(--accent) !important;
+      padding: 7px 14px !important;
+      border-radius: 999px !important;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 16px 24px 20px;
+        background: rgba(12, 12, 15, 0.97);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .nav-links a {
+        padding: 10px 14px;
+      }
+    }
+
+    /* Destaque visual das secções */
+    .section-spotlight {
+      position: relative;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(215, 255, 79, 0.08);
+      border: 1px solid rgba(215, 255, 79, 0.25);
+    }
+
+    .section-divider-accent {
+      width: 54px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--accent);
+      margin-top: 14px;
+    }
+
+    .spotlight-panel {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Animação da missão no topo */
     @keyframes missionReveal {
       0% {
         opacity: 0;
@@ -36,12 +197,10 @@
 
     @keyframes missionGlowLine {
       0%, 100% {
-        box-shadow: 0 0 14px rgba(215, 255, 79, 0.25);
-        filter: brightness(1);
+        box-shadow: 0 0 14px rgba(215, 255, 79, 0.22);
       }
       50% {
-        box-shadow: 0 0 26px rgba(215, 255, 79, 0.55);
-        filter: brightness(1.08);
+        box-shadow: 0 0 26px rgba(215, 255, 79, 0.48);
       }
     }
 
@@ -51,7 +210,7 @@
       padding: 20px 24px 20px 28px;
       border-radius: 14px;
       background: linear-gradient(135deg, rgba(215, 255, 79, 0.09), rgba(255, 255, 255, 0.02));
-      border: 1px solid rgba(215, 255, 79, 0.24);
+      border: 1px solid rgba(215, 255, 79, 0.26);
       animation: missionReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both, missionGlowLine 4.2s ease-in-out 0.8s infinite;
       transition: transform 0.28s ease, border-color 0.28s ease;
     }
@@ -90,10 +249,9 @@
       color: var(--text);
       font-style: italic;
       line-height: 1.4;
-      background: linear-gradient(90deg, var(--text) 0%, var(--text) 72%, var(--accent) 100%);
-      -webkit-background-clip: text;
     }
 
+    /* Caixa de suspense do 4.º projeto */
     .project-locked {
       position: relative;
       border: 1px dashed var(--line);
@@ -147,6 +305,124 @@
       background: rgba(215, 255, 79, 0.05);
     }
 
+    /* Novo design da Experiência Profissional */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .exp-card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.02);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .exp-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .exp-card.is-current {
+      border-color: rgba(215, 255, 79, 0.42);
+      background: linear-gradient(145deg, rgba(215, 255, 79, 0.06), rgba(255, 255, 255, 0.015));
+    }
+
+    .exp-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .exp-period {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .exp-badge-now {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(215, 255, 79, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(215, 255, 79, 0.35);
+    }
+
+    .exp-role {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .exp-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .exp-extra {
+      display: none;
+    }
+
+    .exp-grid.expanded .exp-extra {
+      display: flex;
+    }
+
+    /* Experiência / Formação Académica em destaque */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .edu-card {
+      border: 1px solid rgba(215, 255, 79, 0.28);
+      border-radius: 18px;
+      padding: 24px;
+      background: linear-gradient(150deg, rgba(215, 255, 79, 0.05), rgba(255, 255, 255, 0.02));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .edu-year {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .edu-degree {
+      margin: 0;
+      font-size: 20px;
+      color: var(--text);
+    }
+
+    .edu-school {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Certificados e Publicações */
     .certs-grid,
     .pubs-grid {
       display: grid;
@@ -336,13 +612,37 @@
   </style>
 </head>
 <body>
-<main>
+  <!-- Menu de navegação com todas as secções -->
+  <nav class="site-nav" aria-label="Navegação principal">
+    <div class="site-nav-inner">
+      <a href="#topo" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>ANDRÉ RODRIGUES</span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-label="Abrir ou fechar menu" aria-expanded="false" onclick="alternarMenuMobile(this)">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#educacao">Académica</a>
+        <a href="#certificados">Certificados</a>
+        <a href="#publicacoes">Publicações</a>
+        <a href="#competencias">Competências</a>
+        <a href="contacto.html" class="nav-cta">Contacto</a>
+      </div>
+    </div>
+  </nav>
+
+<main id="topo">
   <header class="hero wrap">
     <div class="orb"></div>
     <div style="width: 100%;">
       <div class="eyebrow">História · Comunicação · Cultura · Digital</div>
 
-      <!-- O Nome e a Missão Lado a Lado -->
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px; margin-bottom: 20px;">
         <h1 style="margin: 0;">André<br><em>Rodrigues.</em></h1>
 
@@ -364,19 +664,24 @@
     </div>
   </header>
 
-  <section style="padding: 80px 0; border-top: none; text-align: center;">
+  <section style="padding: 72px 0; border-top: none; text-align: center;">
     <div class="wrap">
       <h2 style="font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; letter-spacing: -0.05em; color: var(--text); max-width: 900px; margin: auto; line-height: 1.2;">
-        "A minha maior missão no mundo é ajudar o maior número de pessoas possível."
+        "A minha maior missão no mundo é a ajudar o maior número de pessoas possível."
       </h2>
       <div style="width: 60px; height: 4px; background: var(--accent); margin: 30px auto 0; border-radius: 2px;"></div>
     </div>
   </section>
 
-  <section id="sobre">
+  <!-- SOBRE -->
+  <section id="sobre" class="section-spotlight">
     <div class="wrap">
       <div class="section-head">
-        <h2>Sobre<br>mim.</h2>
+        <div>
+          <div class="section-kicker"><i class="fa-solid fa-user" aria-hidden="true"></i> Perfil</div>
+          <h2>Sobre<br>mim.</h2>
+          <div class="section-divider-accent"></div>
+        </div>
         <p>Uma combinação entre pensamento histórico, comunicação e vontade de transformar ideias em projetos concretos.</p>
       </div>
       <div class="about">
@@ -394,10 +699,15 @@
     </div>
   </section>
 
-  <section id="projetos">
+  <!-- PROJETOS -->
+  <section id="projetos" class="section-spotlight">
     <div class="wrap">
       <div class="section-head">
-        <h2>Projetos<br>selecionados.</h2>
+        <div>
+          <div class="section-kicker"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Portefólio</div>
+          <h2>Projetos<br>selecionados.</h2>
+          <div class="section-divider-accent"></div>
+        </div>
         <p>Alguns dos projetos que melhor representam o meu percurso e a forma como gosto de trabalhar.</p>
       </div>
       <div class="projects">
@@ -455,130 +765,551 @@
     </div>
   </section>
 
-  <section id="experiencia">
+  <!-- EXPERIÊNCIA PROFISSIONAL (NOVO DESIGN EM GRELHA DE CARTÕES) -->
+  <section id="experiencia" class="section-spotlight">
     <div class="wrap">
       <div class="section-head">
-        <h2>Experiência<br>Profissional.</h2>
-        <p>O meu percurso cruza comunicação institucional, projetos editoriais, associativismo e ensino.</p>
+        <div>
+          <div class="section-kicker"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Percurso</div>
+          <h2>Experiência<br>Profissional.</h2>
+          <div class="section-divider-accent"></div>
+        </div>
+        <p>Comunicação institucional, projetos editoriais, associativismo estudantil, voz e ensino.</p>
       </div>
 
-      <div class="timeline" id="expTimeline">
-        <div class="item">
-          <small>NOVEMBRO DE 2026 — PRESENTE</small>
-          <h3>Diretor · Núcleo de Estudantes de História - FLUL</h3>
-          <p>Liderança e dinamização de iniciativas académicas, culturais e de representação estudantil na Faculdade de Letras da Universidade de Lisboa.</p>
+      <div class="spotlight-panel">
+        <div class="exp-grid" id="expGrid">
+          <article class="exp-card is-current">
+            <div class="exp-top-row">
+              <span class="exp-period">NOVEMBRO DE 2026 — PRESENTE</span>
+              <span class="exp-badge-now">Em curso</span>
+            </div>
+            <h3 class="exp-role">Diretor · Núcleo de Estudantes de História - FLUL</h3>
+            <p class="exp-desc">Liderança e dinamização de iniciativas académicas, culturais e de representação estudantil na Faculdade de Letras da Universidade de Lisboa.</p>
+          </article>
+
+          <article class="exp-card is-current">
+            <div class="exp-top-row">
+              <span class="exp-period">AGOSTO DE 2026 — PRESENTE</span>
+              <span class="exp-badge-now">Em curso</span>
+            </div>
+            <h3 class="exp-role">Narrador, Locutor e Voz-off · Autónomo</h3>
+            <p class="exp-desc">Narração e produção de conteúdos digitais em colaboração com entidades como a Universidade de Lisboa e SAS-UL, Festival Literário Internacional de Viseu e Feira de São Mateus.</p>
+          </article>
+
+          <article class="exp-card is-current">
+            <div class="exp-top-row">
+              <span class="exp-period">JULHO DE 2026 — PRESENTE</span>
+              <span class="exp-badge-now">Em curso</span>
+            </div>
+            <h3 class="exp-role">Criador e Apresentador · Voz Própria</h3>
+            <p class="exp-desc">Definição da linha editorial, investigação dos temas, escrita de guiões, condução dos episódios, produção de conteúdos e gestão da comunicação digital do podcast.</p>
+          </article>
+
+          <article class="exp-card is-current">
+            <div class="exp-top-row">
+              <span class="exp-period">JUNHO DE 2026 — PRESENTE</span>
+              <span class="exp-badge-now">Em curso</span>
+            </div>
+            <h3 class="exp-role">Mentor · Residências Universitárias ULisboa</h3>
+            <p class="exp-desc">Atuação no âmbito do projeto "Promoção de Sucesso e Redução de Abandono na Universidade de Lisboa", com formação certificada pela Reitoria da ULisboa.</p>
+          </article>
+
+          <article class="exp-card exp-extra is-current">
+            <div class="exp-top-row">
+              <span class="exp-period">JUNHO DE 2026 — PRESENTE</span>
+              <span class="exp-badge-now">Em curso</span>
+            </div>
+            <h3 class="exp-role">Aluno Mentor · Faculdade de Letras (ULisboa)</h3>
+            <p class="exp-desc">Apoio à integração académica e social de estudantes da Licenciatura em História, no âmbito de iniciativas de acolhimento e acompanhamento da faculdade.</p>
+          </article>
+
+          <article class="exp-card exp-extra">
+            <div class="exp-top-row">
+              <span class="exp-period">SETEMBRO DE 2020 — AGOSTO DE 2026</span>
+            </div>
+            <h3 class="exp-role">Explicador Voluntário · Autónomo</h3>
+            <p class="exp-desc">Apoio escolar e explicações a jovens do Ensino Secundário nas áreas de Filosofia, História e Português.</p>
+          </article>
+
+          <article class="exp-card exp-extra">
+            <div class="exp-top-row">
+              <span class="exp-period">JULHO DE 2026</span>
+            </div>
+            <h3 class="exp-role">Apresentador · Câmara Municipal de Viseu</h3>
+            <p class="exp-desc">Apresentação da 5.ª edição do concurso musical "Sons à Solta" (programa municipal Viseu Jovem), com reconhecimento formal atribuído pelo Município.</p>
+          </article>
+
+          <article class="exp-card exp-extra">
+            <div class="exp-top-row">
+              <span class="exp-period">MARÇO DE 2026 — JULHO DE 2026</span>
+            </div>
+            <h3 class="exp-role">Gestor de Redes Sociais · Giving Tuesday Portugal</h3>
+            <p class="exp-desc">Gestão da comunicação digital da organização e produção de conteúdos.</p>
+          </article>
+
+          <article class="exp-card exp-extra">
+            <div class="exp-top-row">
+              <span class="exp-period">FEVEREIRO DE 2026 — ABRIL DE 2026</span>
+            </div>
+            <h3 class="exp-role">Orador e Dinamizador · Escola Secundária De Viriato</h3>
+            <p class="exp-desc">Ações de orientação vocacional ("Viriato + À Frente" e "Aula de História Interativa") para alunos do 9.º, 11.º e 12.º anos, em articulação com os Serviços de Psicologia e Orientação.</p>
+          </article>
+
+          <article class="exp-card exp-extra">
+            <div class="exp-top-row">
+              <span class="exp-period">OUTUBRO DE 2025 — MARÇO DE 2026</span>
+            </div>
+            <h3 class="exp-role">Colaborador · Faculdade de Letras (ULisboa)</h3>
+            <p class="exp-desc">Apoio à produção de conteúdos no Departamento de Imagem e Comunicação e representação do curso de História na feira Futuralia 2026.</p>
+          </article>
+
+          <article class="exp-card exp-extra">
+            <div class="exp-top-row">
+              <span class="exp-period">JANEIRO DE 2026</span>
+            </div>
+            <h3 class="exp-role">Voz-off · Faculdade de Letras (ULisboa)</h3>
+            <p class="exp-desc">Narração oficial da Cerimónia de Graduação 2024/2025.</p>
+          </article>
+
+          <article class="exp-card exp-extra">
+            <div class="exp-top-row">
+              <span class="exp-period">SETEMBRO DE 2024 — JULHO DE 2025</span>
+            </div>
+            <h3 class="exp-role">Membro do Conselho Geral · Escola Secundária De Viriato</h3>
+            <p class="exp-desc">Representante dos alunos no órgão máximo de decisão da escola.</p>
+          </article>
+
+          <article class="exp-card exp-extra">
+            <div class="exp-top-row">
+              <span class="exp-period">MARÇO DE 2025 — JUNHO DE 2025</span>
+            </div>
+            <h3 class="exp-role">Líder de Projeto · "Vozes da Comunidade"</h3>
+            <p class="exp-desc">Coordenação de estudo sobre bairros sociais e o seu impacto na comunidade, em articulação com a Câmara Municipal de Viseu, incluindo divulgação de resultados.</p>
+          </article>
+
+          <article class="exp-card exp-extra">
+            <div class="exp-top-row">
+              <span class="exp-period">JULHO DE 2019 — DEZEMBRO DE 2024</span>
+            </div>
+            <h3 class="exp-role">Líder e Fundador · Mais Sobre Educação</h3>
+            <p class="exp-desc">Fundação e liderança de site informativo dedicado à literacia educativa em Portugal e agregação de conteúdos sobre o sistema de ensino nacional.</p>
+          </article>
+
+          <article class="exp-card exp-extra">
+            <div class="exp-top-row">
+              <span class="exp-period">NOVEMBRO DE 2022</span>
+            </div>
+            <h3 class="exp-role">Aprendiz · Ubuntu Leaders Academy®</h3>
+            <p class="exp-desc">Participação como aluno aprendiz no projeto "Escolas Ubuntu", focado na formação e capacitação de líderes.</p>
+          </article>
         </div>
 
-        <div class="item">
-          <small>AGOSTO DE 2026 — PRESENTE</small>
-          <h3>Narrador, Locutor e Voz-off · Autónomo</h3>
-          <p>Narração e produção de conteúdos digitais em colaboração com entidades como a Universidade de Lisboa e SAS-UL, Festival Literário Internacional de Viseu e Feira de São Mateus.</p>
+        <div style="text-align: center; margin-top: 32px;">
+          <button type="button" class="btn" style="background: transparent; border-color: var(--line); color: var(--text); font-size: 14px; padding: 12px 22px; cursor: pointer;" onclick="const g = document.getElementById('expGrid'); g.classList.toggle('expanded'); this.innerText = g.classList.contains('expanded') ? 'Mostrar menos experiências ↑' : 'Mostrar todas as experiências (15) ↓';">
+            Mostrar todas as experiências (15) ↓
+          </button>
         </div>
-
-        <div class="item">
-          <small>JULHO DE 2026 — PRESENTE</small>
-          <h3>Criador e Apresentador · Voz Própria</h3>
-          <p>Definição da linha editorial, investigação dos temas, escrita de guiões, condução dos episódios, produção de conteúdos e gestão da comunicação digital do podcast.</p>
-        </div>
-
-        <div class="item">
-          <small>JUNHO DE 2026 — PRESENTE</small>
-          <h3>Mentor · Residências Universitárias ULisboa</h3>
-          <p>Atuação no âmbito do projeto "Promoção de Sucesso e Redução de Abandono na Universidade de Lisboa", com formação certificada pela Reitoria da ULisboa.</p>
-        </div>
-
-        <div class="item hidden-item">
-          <small>JUNHO DE 2026 — PRESENTE</small>
-          <h3>Aluno Mentor · Faculdade de Letras (ULisboa)</h3>
-          <p>Apoio à integração académica e social de estudantes da Licenciatura em História, no âmbito de iniciativas de acolhimento e acompanhamento da faculdade.</p>
-        </div>
-
-        <div class="item hidden-item">
-          <small>SETEMBRO DE 2020 — AGOSTO DE 2026</small>
-          <h3>Explicador Voluntário · Autónomo</h3>
-          <p>Apoio escolar e explicações a jovens do Ensino Secundário nas áreas de Filosofia, História e Português.</p>
-        </div>
-
-        <div class="item hidden-item">
-          <small>JULHO DE 2026</small>
-          <h3>Apresentador · Câmara Municipal de Viseu</h3>
-          <p>Apresentação da 5.ª edição do concurso musical "Sons à Solta" (programa municipal Viseu Jovem), com reconhecimento formal atribuído pelo Município.</p>
-        </div>
-
-        <div class="item hidden-item">
-          <small>MARÇO DE 2026 — JULHO DE 2026</small>
-          <h3>Gestor de Redes Sociais · Giving Tuesday Portugal</h3>
-          <p>Gestão da comunicação digital da organização e produção de conteúdos.</p>
-        </div>
-
-        <div class="item hidden-item">
-          <small>FEVEREIRO DE 2026 — ABRIL DE 2026</small>
-          <h3>Orador e Dinamizador · Escola Secundária De Viriato</h3>
-          <p>Ações de orientação vocacional ("Viriato + À Frente" e "Aula de História Interativa") para alunos do 9.º, 11.º e 12.º anos, em articulação com os Serviços de Psicologia e Orientação.</p>
-        </div>
-
-        <div class="item hidden-item">
-          <small>OUTUBRO DE 2025 — MARÇO DE 2026</small>
-          <h3>Colaborador · Faculdade de Letras (ULisboa)</h3>
-          <p>Apoio à produção de conteúdos no Departamento de Imagem e Comunicação e representação do curso de História na feira Futuralia 2026.</p>
-        </div>
-
-        <div class="item hidden-item">
-          <small>JANEIRO DE 2026</small>
-          <h3>Voz-off · Faculdade de Letras (ULisboa)</h3>
-          <p>Narração oficial da Cerimónia de Graduação 2024/2025.</p>
-        </div>
-
-        <div class="item hidden-item">
-          <small>SETEMBRO DE 2024 — JULHO DE 2025</small>
-          <h3>Membro do Conselho Geral · Escola Secundária De Viriato</h3>
-          <p>Representante dos alunos no órgão máximo de decisão da escola.</p>
-        </div>
-
-        <div class="item hidden-item">
-          <small>MARÇO DE 2025 — JUNHO DE 2025</small>
-          <h3>Líder de Projeto · "Vozes da Comunidade"</h3>
-          <p>Coordenação de estudo sobre bairros sociais e o seu impacto na comunidade, em articulação com a Câmara Municipal de Viseu, incluindo divulgação de resultados.</p>
-        </div>
-
-        <div class="item hidden-item">
-          <small>JULHO DE 2019 — DEZEMBRO DE 2024</small>
-          <h3>Líder e Fundador · Mais Sobre Educação</h3>
-          <p>Fundação e liderança de site informativo dedicado à literacia educativa em Portugal e agregação de conteúdos sobre o sistema de ensino nacional.</p>
-        </div>
-
-        <div class="item hidden-item">
-          <small>NOVEMBRO DE 2022</small>
-          <h3>Aprendiz · Ubuntu Leaders Academy®</h3>
-          <p>Participação como aluno aprendiz no projeto "Escolas Ubuntu", focado na formação e capacitação de líderes.</p>
-        </div>
-      </div>
-
-      <div style="text-align: center; margin-top: 40px;">
-        <button class="btn" style="background: transparent; border-color: var(--line); color: var(--text); font-size: 15px; padding: 14px 24px; cursor: pointer;" onclick="const t = document.getElementById('expTimeline'); t.classList.toggle('expanded'); this.innerText = t.classList.contains('expanded') ? 'Mostrar menos ↑' : 'Mostrar mais experiências ↓';">
-          Mostrar mais experiências ↓
-        </button>
       </div>
     </div>
   </section>
 
-  <section id="educacao">
+  <!-- EXPERIÊNCIA / FORMAÇÃO ACADÉMICA -->
+  <section id="educacao" class="section-spotlight">
     <div class="wrap">
       <div class="section-head">
-        <h2>Formação<br>Académica.</h2>
-        <p>O meu percurso de estudos.</p>
+        <div>
+          <div class="section-kicker"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Base Académica</div>
+          <h2>Experiência<br>Académica.</h2>
+          <div class="section-divider-accent"></div>
+        </div>
+        <p>Percurso formativo em História e Humanidades, com envolvimento ativo na vida universitária e escolar.</p>
       </div>
-      <div class="timeline">
-        <div class="item"><small>SETEMBRO DE 2025 — JUNHO DE 2028</small><h3>Licenciatura em História</h3><p>Faculdade de Letras da Universidade de Lisboa.</p></div>
-        <div class="item"><small>SETEMBRO DE 2023 — JUNHO DE 2025</small><h3>Ensino Secundário, Línguas e Humanidades</h3><p>Escola Secundária Viriato.</p></div>
+
+      <div class="edu-grid">
+        <article class="edu-card">
+          <span class="edu-year">SETEMBRO DE 2025 — JUNHO DE 2028</span>
+          <h3 class="edu-degree">Licenciatura em História</h3>
+          <p class="edu-school">Faculdade de Letras da Universidade de Lisboa (FLUL)</p>
+          <p class="exp-desc">Formação superior em História aliada à direção estudantil, mentoria académica e comunicação institucional.</p>
+        </article>
+
+        <article class="edu-card">
+          <span class="edu-year">SETEMBRO DE 2023 — JUNHO DE 2025</span>
+          <h3 class="edu-degree">Ensino Secundário, Línguas e Humanidades</h3>
+          <p class="edu-school">Escola Secundária Viriato</p>
+          <p class="exp-desc">Conclusão do percurso secundário com participação no Conselho Geral, projetos comunitários e iniciativas de liderança.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section id="competencias">
+  <!-- CERTIFICADOS E EXTRACURSOS -->
+  <section id="certificados" class="section-spotlight">
     <div class="wrap">
       <div class="section-head">
-        <h2>O que<br>faço.</h2>
+        <div>
+          <div class="section-kicker"><i class="fa-solid fa-certificate" aria-hidden="true"></i> Credenciais & Extracursos</div>
+          <h2>Licenças e<br>Certificações.</h2>
+          <div class="section-divider-accent"></div>
+        </div>
+        <p>Formação complementar e cursos extracurriculares em comunicação, tecnologia, história, gestão e cidadania.</p>
+      </div>
+
+      <div class="spotlight-panel">
+        <div class="filter-row" role="tablist" aria-label="Filtrar certificados por entidade">
+          <button type="button" class="filter-btn active" onclick="filtrarCertificados('todas', this)">Todas (10)</button>
+          <button type="button" class="filter-btn" onclick="filtrarCertificados('Plataforma NAU', this)">Plataforma NAU</button>
+          <button type="button" class="filter-btn" onclick="filtrarCertificados('Santander Open Academy', this)">Santander Open Academy</button>
+          <button type="button" class="filter-btn" onclick="filtrarCertificados('Instituto Superior Técnico', this)">Instituto Superior Técnico</button>
+        </div>
+
+        <div class="certs-grid" id="certsGrid">
+          <article class="cert-card" data-issuer="Plataforma NAU">
+            <div>
+              <div class="org-header" style="margin-bottom: 14px;">
+                <div class="org-logo logo-nau" aria-hidden="true">NAU</div>
+                <div class="org-meta">
+                  <span class="org-name">Plataforma NAU</span>
+                  <span class="org-date">Emitida em out. de 2026</span>
+                </div>
+              </div>
+              <h3 class="cert-title">Marketing Digital e Guia de Cibersegurança para Empreendedores</h3>
+            </div>
+            <div>
+              <div class="cred-code" style="margin-bottom: 10px;">Código da credencial: 3281b16c26a84314a7c2fd52a88132b9</div>
+              <div class="cert-skills" style="margin-bottom: 12px;">
+                <strong>Competências:</strong> Cibersegurança, Marketing digital e mais 3 competências
+              </div>
+              <div class="card-actions">
+                <a class="cred-link" href="#certificados" onclick="copiarCredencial('3281b16c26a84314a7c2fd52a88132b9', this); return false;">
+                  Exibir credencial ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cert-card" data-issuer="Santander Open Academy">
+            <div>
+              <div class="org-header" style="margin-bottom: 14px;">
+                <div class="org-logo logo-santander" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="org-meta">
+                  <span class="org-name">Santander Open Academy</span>
+                  <span class="org-date">Emitida em jun. de 2026</span>
+                </div>
+              </div>
+              <h3 class="cert-title">Gestão de Projetos e Fundamentos de métodos Agile</h3>
+            </div>
+            <div>
+              <div class="cred-code" style="margin-bottom: 10px;">Código da credencial: OA-2026-0609002725498</div>
+              <div class="cert-skills">
+                <strong>Competências:</strong> Gestão de projetos
+              </div>
+            </div>
+          </article>
+
+          <article class="cert-card" data-issuer="Santander Open Academy">
+            <div>
+              <div class="org-header" style="margin-bottom: 14px;">
+                <div class="org-logo logo-santander" aria-hidden="true"><i class="fa-solid fa-pen-nib"></i></div>
+                <div class="org-meta">
+                  <span class="org-name">Santander Open Academy</span>
+                  <span class="org-date">Emitida em jun. de 2026</span>
+                </div>
+              </div>
+              <h3 class="cert-title">Escrita eficaz e persuasiva</h3>
+            </div>
+            <div>
+              <div class="cred-code" style="margin-bottom: 10px;">Código da credencial: OA-2026-0609002725547</div>
+              <div class="cert-skills">
+                <strong>Competências:</strong> Comunicação escrita
+              </div>
+            </div>
+          </article>
+
+          <article class="cert-card" data-issuer="Santander Open Academy">
+            <div>
+              <div class="org-header" style="margin-bottom: 14px;">
+                <div class="org-logo logo-santander" aria-hidden="true"><i class="fa-solid fa-compass"></i></div>
+                <div class="org-meta">
+                  <span class="org-name">Santander Open Academy</span>
+                  <span class="org-date">Emitida em ago. de 2026</span>
+                </div>
+              </div>
+              <h3 class="cert-title">Liderança</h3>
+            </div>
+            <div>
+              <div class="cred-code" style="margin-bottom: 10px;">Código da credencial: OA-2026-0828003124183</div>
+              <div class="cert-skills">
+                <strong>Competências:</strong> Liderança
+              </div>
+            </div>
+          </article>
+
+          <article class="cert-card" data-issuer="Plataforma NAU">
+            <div>
+              <div class="org-header" style="margin-bottom: 14px;">
+                <div class="org-logo logo-nau" aria-hidden="true">NAU</div>
+                <div class="org-meta">
+                  <span class="org-name">Plataforma NAU</span>
+                  <span class="org-date">Emitida em ago. de 2026</span>
+                </div>
+              </div>
+              <h3 class="cert-title">Os Primórdios da Globalização</h3>
+            </div>
+            <div>
+              <div class="cred-code" style="margin-bottom: 10px;">Código da credencial: 972e65f5861c453abf88d9709e82db09</div>
+              <div class="cert-skills" style="margin-bottom: 12px;">
+                <strong>Competências:</strong> História
+              </div>
+              <div class="card-actions">
+                <a class="cred-link" href="#certificados" onclick="copiarCredencial('972e65f5861c453abf88d9709e82db09', this); return false;">
+                  Exibir credencial ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cert-card" data-issuer="Plataforma NAU">
+            <div>
+              <div class="org-header" style="margin-bottom: 14px;">
+                <div class="org-logo logo-nau" aria-hidden="true">NAU</div>
+                <div class="org-meta">
+                  <span class="org-name">Plataforma NAU</span>
+                  <span class="org-date">Emitida em jul. de 2026</span>
+                </div>
+              </div>
+              <h3 class="cert-title">O Nascimento da Democracia Portuguesa</h3>
+            </div>
+            <div>
+              <div class="cred-code" style="margin-bottom: 10px;">Código da credencial: 08429d7975474a1e820758b35009f067</div>
+              <div class="cert-skills" style="margin-bottom: 12px;">
+                <strong>Competências:</strong> História
+              </div>
+              <div class="card-actions">
+                <a class="cred-link" href="#certificados" onclick="copiarCredencial('08429d7975474a1e820758b35009f067', this); return false;">
+                  Exibir credencial ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cert-card" data-issuer="Plataforma NAU">
+            <div>
+              <div class="org-header" style="margin-bottom: 14px;">
+                <div class="org-logo logo-nau" aria-hidden="true">NAU</div>
+                <div class="org-meta">
+                  <span class="org-name">Plataforma NAU</span>
+                  <span class="org-date">Emitida em ago. de 2026</span>
+                </div>
+              </div>
+              <h3 class="cert-title">Literacia sobre Racismo e Discriminação Racial</h3>
+            </div>
+            <div>
+              <div class="cred-code" style="margin-bottom: 10px;">Código da credencial: c3e16b20b11c4a5296018d91c817d044</div>
+              <div class="card-actions" style="margin-top: 12px;">
+                <a class="cred-link" href="#certificados" onclick="copiarCredencial('c3e16b20b11c4a5296018d91c817d044', this); return false;">
+                  Exibir credencial ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cert-card" data-issuer="Instituto Superior Técnico">
+            <div>
+              <div class="org-header" style="margin-bottom: 14px;">
+                <div class="org-logo logo-ist" aria-hidden="true">IST</div>
+                <div class="org-meta">
+                  <span class="org-name">Instituto Superior Técnico</span>
+                  <span class="org-date">Emitida em jun. de 2026</span>
+                </div>
+              </div>
+              <h3 class="cert-title">PRODIGI Programação: da abstração à implementação em Python</h3>
+            </div>
+            <div>
+              <div class="cred-code">Código da credencial: 441fe4a1b7324ba08b6d67ce221f6a22</div>
+            </div>
+          </article>
+
+          <article class="cert-card" data-issuer="Instituto Superior Técnico">
+            <div>
+              <div class="org-header" style="margin-bottom: 14px;">
+                <div class="org-logo logo-ist" aria-hidden="true">IST</div>
+                <div class="org-meta">
+                  <span class="org-name">Instituto Superior Técnico</span>
+                  <span class="org-date">Emitida em jun. de 2026</span>
+                </div>
+              </div>
+              <h3 class="cert-title">PRODIGI DataScience: Classification</h3>
+            </div>
+            <div>
+              <div class="cred-code">Código da credencial: bfaf1304296b4b499efcf9ab6677c6e2</div>
+            </div>
+          </article>
+
+          <article class="cert-card" data-issuer="Plataforma NAU">
+            <div>
+              <div class="org-header" style="margin-bottom: 14px;">
+                <div class="org-logo logo-nau" aria-hidden="true">NAU</div>
+                <div class="org-meta">
+                  <span class="org-name">Plataforma NAU</span>
+                  <span class="org-date">Emitida em jul. de 2026</span>
+                </div>
+              </div>
+              <h3 class="cert-title">Comunicar com Clareza</h3>
+            </div>
+            <div>
+              <div class="cred-code" style="margin-bottom: 10px;">Código da credencial: 91004adcfc67460bbfa1b5421ed34b68</div>
+              <div class="card-actions">
+                <a class="cred-link" href="#certificados" onclick="copiarCredencial('91004adcfc67460bbfa1b5421ed34b68', this); return false;">
+                  Exibir credencial ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICAÇÕES / ARTIGOS -->
+  <section id="publicacoes" class="section-spotlight">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Artigos & Opinião</div>
+          <h2>Publicações.</h2>
+          <div class="section-divider-accent"></div>
+        </div>
+        <p>Artigos de opinião, reflexão cívica e textos sobre educação e sociedade.</p>
+      </div>
+
+      <div class="spotlight-panel">
+        <div class="pubs-grid">
+          <article class="pub-card">
+            <div>
+              <div class="org-header" style="margin-bottom: 14px;">
+                <div class="org-logo logo-publico" aria-hidden="true">P</div>
+                <div class="org-meta">
+                  <span class="org-name">Público</span>
+                  <span class="org-date">3 de jul. de 2026</span>
+                </div>
+              </div>
+              <h3 class="pub-title">Que trapalhada digital, Sr. Ministro</h3>
+              <p class="pub-excerpt" style="margin-top: 10px;">
+                Um processo que influencia directamente o acesso ao ensino superior de milhares de jovens não pode servir de laboratório para testar plataformas ainda incapazes de responder sem sobressaltos.… mais
+              </p>
+            </div>
+            <div class="card-actions">
+              <span class="tag">Opinião</span>
+              <a class="cred-link" href="#publicacoes">Exibir publicação ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <div>
+              <div class="org-header" style="margin-bottom: 14px;">
+                <div class="org-logo logo-publico" aria-hidden="true">P</div>
+                <div class="org-meta">
+                  <span class="org-name">Público</span>
+                  <span class="org-date">19 de jun. de 2026</span>
+                </div>
+              </div>
+              <h3 class="pub-title">O custo humano da polarização: quando a política toca nas relações pessoais</h3>
+              <p class="pub-excerpt" style="margin-top: 10px;">
+                Amizades terminam por causa de votos. Famílias evitam determinados temas à mesa. Relações deterioram-se por divergências sobre aquilo que deveria fazer o Governo.… mais
+              </p>
+            </div>
+            <div class="card-actions">
+              <span class="tag">Sociedade</span>
+              <a class="cred-link" href="#publicacoes">Exibir publicação ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <div>
+              <div class="org-header" style="margin-bottom: 14px;">
+                <div class="org-logo logo-publico" aria-hidden="true">P</div>
+                <div class="org-meta">
+                  <span class="org-name">Público</span>
+                  <span class="org-date">7 de ago. de 2025</span>
+                </div>
+              </div>
+              <h3 class="pub-title">Menos candidatos ao ensino superior, mais perguntas</h3>
+              <p class="pub-excerpt" style="margin-top: 10px;">
+                A verdade é que muitos já não vêem o Ensino Superior como uma porta aberta, mas sim como uma subida íngreme, onde o esforço nem sempre garante a chegada.… mais
+              </p>
+            </div>
+            <div class="card-actions">
+              <span class="tag">Ensino Superior</span>
+              <a class="cred-link" href="#publicacoes">Exibir publicação ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <div>
+              <div class="org-header" style="margin-bottom: 14px;">
+                <div class="org-logo logo-espaco" aria-hidden="true">EE</div>
+                <div class="org-meta">
+                  <span class="org-name">Espaço Edu</span>
+                  <span class="org-date">13 de abr. de 2023</span>
+                </div>
+              </div>
+              <h3 class="pub-title">Quando a Burrice e a Estupidez Juntam-se...</h3>
+            </div>
+            <div class="card-actions">
+              <span class="tag">Crónica</span>
+              <a class="cred-link" href="#publicacoes">Exibir publicação ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <div>
+              <div class="org-header" style="margin-bottom: 14px;">
+                <div class="org-logo logo-espaco" aria-hidden="true"><i class="fa-solid fa-feather"></i></div>
+                <div class="org-meta">
+                  <span class="org-name">André Rodrigues</span>
+                  <span class="org-date">9 de jan. de 2023</span>
+                </div>
+              </div>
+              <h3 class="pub-title">A Escola: Um lugar que já não é como era. – André Rodrigues</h3>
+            </div>
+            <div class="card-actions">
+              <span class="tag">Educação</span>
+              <a class="cred-link" href="#publicacoes">Exibir publicação ↗</a>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <div>
+              <div class="org-header" style="margin-bottom: 14px;">
+                <div class="org-logo logo-espaco" aria-hidden="true">EE</div>
+                <div class="org-meta">
+                  <span class="org-name">Espaço Edu</span>
+                  <span class="org-date">Publicação</span>
+                </div>
+              </div>
+              <h3 class="pub-title">Setembro Chegou E Nada Mudou. — A Educação Ou a Falta Dela?</h3>
+            </div>
+            <div class="card-actions">
+              <span class="tag">Educação</span>
+              <a class="cred-link" href="#publicacoes">Exibir publicação ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETÊNCIAS E LÍNGUAS -->
+  <section id="competencias" class="section-spotlight">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Capacidades</div>
+          <h2>O que<br>faço.</h2>
+          <div class="section-divider-accent"></div>
+        </div>
         <p>Competências, ferramentas e línguas.</p>
       </div>
 
@@ -599,349 +1330,6 @@
         <span class="skill">Inglês (Trabalho Limitado)</span>
         <span class="skill">Espanhol (Trabalho Limitado)</span>
         <span class="skill">Francês (Profissional)</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="certificados">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Licenças e<br>Certificações.</h2>
-        <p>Formação complementar e cursos extracurriculares em comunicação, tecnologia, história, gestão e cidadania.</p>
-      </div>
-
-      <div class="filter-row" role="tablist" aria-label="Filtrar certificados por entidade">
-        <button type="button" class="filter-btn active" onclick="filtrarCertificados('todas', this)">Todas (10)</button>
-        <button type="button" class="filter-btn" onclick="filtrarCertificados('Plataforma NAU', this)">Plataforma NAU</button>
-        <button type="button" class="filter-btn" onclick="filtrarCertificados('Santander Open Academy', this)">Santander Open Academy</button>
-        <button type="button" class="filter-btn" onclick="filtrarCertificados('Instituto Superior Técnico', this)">Instituto Superior Técnico</button>
-      </div>
-
-      <div class="certs-grid" id="certsGrid">
-        <article class="cert-card" data-issuer="Plataforma NAU">
-          <div>
-            <div class="org-header" style="margin-bottom: 14px;">
-              <div class="org-logo logo-nau" aria-hidden="true">NAU</div>
-              <div class="org-meta">
-                <span class="org-name">Plataforma NAU</span>
-                <span class="org-date">Emitida em out. de 2026</span>
-              </div>
-            </div>
-            <h3 class="cert-title">Marketing Digital e Guia de Cibersegurança para Empreendedores</h3>
-          </div>
-          <div>
-            <div class="cred-code" style="margin-bottom: 10px;">Código da credencial: 3281b16c26a84314a7c2fd52a88132b9</div>
-            <div class="cert-skills" style="margin-bottom: 12px;">
-              <strong>Competências:</strong> Cibersegurança, Marketing digital e mais 3 competências
-            </div>
-            <div class="card-actions">
-              <a class="cred-link" href="#certificados" onclick="copiarCredencial('3281b16c26a84314a7c2fd52a88132b9', this); return false;">
-                Exibir credencial ↗
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="cert-card" data-issuer="Santander Open Academy">
-          <div>
-            <div class="org-header" style="margin-bottom: 14px;">
-              <div class="org-logo logo-santander" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
-              <div class="org-meta">
-                <span class="org-name">Santander Open Academy</span>
-                <span class="org-date">Emitida em jun. de 2026</span>
-              </div>
-            </div>
-            <h3 class="cert-title">Gestão de Projetos e Fundamentos de métodos Agile</h3>
-          </div>
-          <div>
-            <div class="cred-code" style="margin-bottom: 10px;">Código da credencial: OA-2026-0609002725498</div>
-            <div class="cert-skills">
-              <strong>Competências:</strong> Gestão de projetos
-            </div>
-          </div>
-        </article>
-
-        <article class="cert-card" data-issuer="Santander Open Academy">
-          <div>
-            <div class="org-header" style="margin-bottom: 14px;">
-              <div class="org-logo logo-santander" aria-hidden="true"><i class="fa-solid fa-pen-nib"></i></div>
-              <div class="org-meta">
-                <span class="org-name">Santander Open Academy</span>
-                <span class="org-date">Emitida em jun. de 2026</span>
-              </div>
-            </div>
-            <h3 class="cert-title">Escrita eficaz e persuasiva</h3>
-          </div>
-          <div>
-            <div class="cred-code" style="margin-bottom: 10px;">Código da credencial: OA-2026-0609002725547</div>
-            <div class="cert-skills">
-              <strong>Competências:</strong> Comunicação escrita
-            </div>
-          </div>
-        </article>
-
-        <article class="cert-card" data-issuer="Santander Open Academy">
-          <div>
-            <div class="org-header" style="margin-bottom: 14px;">
-              <div class="org-logo logo-santander" aria-hidden="true"><i class="fa-solid fa-compass"></i></div>
-              <div class="org-meta">
-                <span class="org-name">Santander Open Academy</span>
-                <span class="org-date">Emitida em ago. de 2026</span>
-              </div>
-            </div>
-            <h3 class="cert-title">Liderança</h3>
-          </div>
-          <div>
-            <div class="cred-code" style="margin-bottom: 10px;">Código da credencial: OA-2026-0828003124183</div>
-            <div class="cert-skills">
-              <strong>Competências:</strong> Liderança
-            </div>
-          </div>
-        </article>
-
-        <article class="cert-card" data-issuer="Plataforma NAU">
-          <div>
-            <div class="org-header" style="margin-bottom: 14px;">
-              <div class="org-logo logo-nau" aria-hidden="true">NAU</div>
-              <div class="org-meta">
-                <span class="org-name">Plataforma NAU</span>
-                <span class="org-date">Emitida em ago. de 2026</span>
-              </div>
-            </div>
-            <h3 class="cert-title">Os Primórdios da Globalização</h3>
-          </div>
-          <div>
-            <div class="cred-code" style="margin-bottom: 10px;">Código da credencial: 972e65f5861c453abf88d9709e82db09</div>
-            <div class="cert-skills" style="margin-bottom: 12px;">
-              <strong>Competências:</strong> História
-            </div>
-            <div class="card-actions">
-              <a class="cred-link" href="#certificados" onclick="copiarCredencial('972e65f5861c453abf88d9709e82db09', this); return false;">
-                Exibir credencial ↗
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="cert-card" data-issuer="Plataforma NAU">
-          <div>
-            <div class="org-header" style="margin-bottom: 14px;">
-              <div class="org-logo logo-nau" aria-hidden="true">NAU</div>
-              <div class="org-meta">
-                <span class="org-name">Plataforma NAU</span>
-                <span class="org-date">Emitida em jul. de 2026</span>
-              </div>
-            </div>
-            <h3 class="cert-title">O Nascimento da Democracia Portuguesa</h3>
-          </div>
-          <div>
-            <div class="cred-code" style="margin-bottom: 10px;">Código da credencial: 08429d7975474a1e820758b35009f067</div>
-            <div class="cert-skills" style="margin-bottom: 12px;">
-              <strong>Competências:</strong> História
-            </div>
-            <div class="card-actions">
-              <a class="cred-link" href="#certificados" onclick="copiarCredencial('08429d7975474a1e820758b35009f067', this); return false;">
-                Exibir credencial ↗
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="cert-card" data-issuer="Plataforma NAU">
-          <div>
-            <div class="org-header" style="margin-bottom: 14px;">
-              <div class="org-logo logo-nau" aria-hidden="true">NAU</div>
-              <div class="org-meta">
-                <span class="org-name">Plataforma NAU</span>
-                <span class="org-date">Emitida em ago. de 2026</span>
-              </div>
-            </div>
-            <h3 class="cert-title">Literacia sobre Racismo e Discriminação Racial</h3>
-          </div>
-          <div>
-            <div class="cred-code" style="margin-bottom: 10px;">Código da credencial: c3e16b20b11c4a5296018d91c817d044</div>
-            <div class="card-actions" style="margin-top: 12px;">
-              <a class="cred-link" href="#certificados" onclick="copiarCredencial('c3e16b20b11c4a5296018d91c817d044', this); return false;">
-                Exibir credencial ↗
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="cert-card" data-issuer="Instituto Superior Técnico">
-          <div>
-            <div class="org-header" style="margin-bottom: 14px;">
-              <div class="org-logo logo-ist" aria-hidden="true">IST</div>
-              <div class="org-meta">
-                <span class="org-name">Instituto Superior Técnico</span>
-                <span class="org-date">Emitida em jun. de 2026</span>
-              </div>
-            </div>
-            <h3 class="cert-title">PRODIGI Programação: da abstração à implementação em Python</h3>
-          </div>
-          <div>
-            <div class="cred-code">Código da credencial: 441fe4a1b7324ba08b6d67ce221f6a22</div>
-          </div>
-        </article>
-
-        <article class="cert-card" data-issuer="Instituto Superior Técnico">
-          <div>
-            <div class="org-header" style="margin-bottom: 14px;">
-              <div class="org-logo logo-ist" aria-hidden="true">IST</div>
-              <div class="org-meta">
-                <span class="org-name">Instituto Superior Técnico</span>
-                <span class="org-date">Emitida em jun. de 2026</span>
-              </div>
-            </div>
-            <h3 class="cert-title">PRODIGI DataScience: Classification</h3>
-          </div>
-          <div>
-            <div class="cred-code">Código da credencial: bfaf1304296b4b499efcf9ab6677c6e2</div>
-          </div>
-        </article>
-
-        <article class="cert-card" data-issuer="Plataforma NAU">
-          <div>
-            <div class="org-header" style="margin-bottom: 14px;">
-              <div class="org-logo logo-nau" aria-hidden="true">NAU</div>
-              <div class="org-meta">
-                <span class="org-name">Plataforma NAU</span>
-                <span class="org-date">Emitida em jul. de 2026</span>
-              </div>
-            </div>
-            <h3 class="cert-title">Comunicar com Clareza</h3>
-          </div>
-          <div>
-            <div class="cred-code" style="margin-bottom: 10px;">Código da credencial: 91004adcfc67460bbfa1b5421ed34b68</div>
-            <div class="card-actions">
-              <a class="cred-link" href="#certificados" onclick="copiarCredencial('91004adcfc67460bbfa1b5421ed34b68', this); return false;">
-                Exibir credencial ↗
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="publicacoes">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Publicações.</h2>
-        <p>Artigos de opinião, reflexão cívica e textos sobre educação e sociedade.</p>
-      </div>
-
-      <div class="pubs-grid">
-        <article class="pub-card">
-          <div>
-            <div class="org-header" style="margin-bottom: 14px;">
-              <div class="org-logo logo-publico" aria-hidden="true">P</div>
-              <div class="org-meta">
-                <span class="org-name">Público</span>
-                <span class="org-date">3 de jul. de 2026</span>
-              </div>
-            </div>
-            <h3 class="pub-title">Que trapalhada digital, Sr. Ministro</h3>
-            <p class="pub-excerpt" style="margin-top: 10px;">
-              Um processo que influencia directamente o acesso ao ensino superior de milhares de jovens não pode servir de laboratório para testar plataformas ainda incapazes de responder sem sobressaltos.… mais
-            </p>
-          </div>
-          <div class="card-actions">
-            <span class="tag">Opinião</span>
-            <a class="cred-link" href="#publicacoes">Exibir publicação ↗</a>
-          </div>
-        </article>
-
-        <article class="pub-card">
-          <div>
-            <div class="org-header" style="margin-bottom: 14px;">
-              <div class="org-logo logo-publico" aria-hidden="true">P</div>
-              <div class="org-meta">
-                <span class="org-name">Público</span>
-                <span class="org-date">19 de jun. de 2026</span>
-              </div>
-            </div>
-            <h3 class="pub-title">O custo humano da polarização: quando a política toca nas relações pessoais</h3>
-            <p class="pub-excerpt" style="margin-top: 10px;">
-              Amizades terminam por causa de votos. Famílias evitam determinados temas à mesa. Relações deterioram-se por divergências sobre aquilo que deveria fazer o Governo.… mais
-            </p>
-          </div>
-          <div class="card-actions">
-            <span class="tag">Sociedade</span>
-            <a class="cred-link" href="#publicacoes">Exibir publicação ↗</a>
-          </div>
-        </article>
-
-        <article class="pub-card">
-          <div>
-            <div class="org-header" style="margin-bottom: 14px;">
-              <div class="org-logo logo-publico" aria-hidden="true">P</div>
-              <div class="org-meta">
-                <span class="org-name">Público</span>
-                <span class="org-date">7 de ago. de 2025</span>
-              </div>
-            </div>
-            <h3 class="pub-title">Menos candidatos ao ensino superior, mais perguntas</h3>
-            <p class="pub-excerpt" style="margin-top: 10px;">
-              A verdade é que muitos já não vêem o Ensino Superior como uma porta aberta, mas sim como uma subida íngreme, onde o esforço nem sempre garante a chegada.… mais
-            </p>
-          </div>
-          <div class="card-actions">
-            <span class="tag">Ensino Superior</span>
-            <a class="cred-link" href="#publicacoes">Exibir publicação ↗</a>
-          </div>
-        </article>
-
-        <article class="pub-card">
-          <div>
-            <div class="org-header" style="margin-bottom: 14px;">
-              <div class="org-logo logo-espaco" aria-hidden="true">EE</div>
-              <div class="org-meta">
-                <span class="org-name">Espaço Edu</span>
-                <span class="org-date">13 de abr. de 2023</span>
-              </div>
-            </div>
-            <h3 class="pub-title">Quando a Burrice e a Estupidez Juntam-se...</h3>
-          </div>
-          <div class="card-actions">
-            <span class="tag">Crónica</span>
-            <a class="cred-link" href="#publicacoes">Exibir publicação ↗</a>
-          </div>
-        </article>
-
-        <article class="pub-card">
-          <div>
-            <div class="org-header" style="margin-bottom: 14px;">
-              <div class="org-logo logo-espaco" aria-hidden="true"><i class="fa-solid fa-feather"></i></div>
-              <div class="org-meta">
-                <span class="org-name">André Rodrigues</span>
-                <span class="org-date">9 de jan. de 2023</span>
-              </div>
-            </div>
-            <h3 class="pub-title">A Escola: Um lugar que já não é como era. – André Rodrigues</h3>
-          </div>
-          <div class="card-actions">
-            <span class="tag">Educação</span>
-            <a class="cred-link" href="#publicacoes">Exibir publicação ↗</a>
-          </div>
-        </article>
-
-        <article class="pub-card">
-          <div>
-            <div class="org-header" style="margin-bottom: 14px;">
-              <div class="org-logo logo-espaco" aria-hidden="true">EE</div>
-              <div class="org-meta">
-                <span class="org-name">Espaço Edu</span>
-                <span class="org-date">Publicação</span>
-              </div>
-            </div>
-            <h3 class="pub-title">Setembro Chegou E Nada Mudou. — A Educação Ou a Falta Dela?</h3>
-          </div>
-          <div class="card-actions">
-            <span class="tag">Educação</span>
-            <a class="cred-link" href="#publicacoes">Exibir publicação ↗</a>
-          </div>
-        </article>
       </div>
     </div>
   </section>
@@ -988,6 +1376,24 @@
         el.textContent = original;
       }, 2400);
     }
+
+    function alternarMenuMobile(btn) {
+      const nav = document.getElementById('navLinks');
+      if (!nav) return;
+      const aberto = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    }
+
+    document.querySelectorAll('#navLinks a').forEach(link => {
+      link.addEventListener('click', () => {
+        const nav = document.getElementById('navLinks');
+        const btn = document.querySelector('.nav-toggle');
+        if (nav && nav.classList.contains('open')) {
+          nav.classList.remove('open');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
 
     if (window.netlifyIdentity) {
       window.netlifyIdentity.on("init", user => {
