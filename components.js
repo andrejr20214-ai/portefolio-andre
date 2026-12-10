@@ -103,7 +103,6 @@ document.addEventListener("DOMContentLoaded", () => {
   </div>`;
 
   const widgetsHTML = `
-  <div id="customCursor"></div>
   <div id="progressBar"></div>
   <button id="backToTop" class="btn-top" aria-label="Voltar ao topo"><i class="fa-solid fa-arrow-up"></i></button>
 
@@ -150,23 +149,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (heroContent) {
     const greetingBadge = `<div style="display: inline-block; padding: 6px 16px; background: rgba(215, 255, 79, 0.08); border: 1px solid rgba(215, 255, 79, 0.3); color: var(--accent); border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 25px; letter-spacing: 0.05em; text-transform: uppercase;">👋 ${greeting}</div>`;
     heroContent.insertAdjacentHTML('afterbegin', greetingBadge);
-  }
-
-  // CURSOR MAGNÉTICO
-  const cursor = document.getElementById("customCursor");
-  if (cursor) {
-    document.addEventListener("mousemove", (e) => {
-      cursor.style.left = e.clientX + "px";
-      cursor.style.top = e.clientY + "px";
-    });
-    const addMagnetism = () => {
-      document.querySelectorAll("a, button, input").forEach(el => {
-        el.addEventListener("mouseenter", () => cursor.classList.add("magnetic"));
-        el.addEventListener("mouseleave", () => cursor.classList.remove("magnetic"));
-      });
-    };
-    addMagnetism();
-    setInterval(addMagnetism, 2000);
   }
 
   // PARTILHA DE CITAÇÕES
@@ -267,4 +249,36 @@ document.addEventListener("DOMContentLoaded", () => {
   const themeToggle = document.getElementById("themeToggle");
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
-      const isLight = document.body.getAttribute("data-theme") === "light
+      const isLight = document.body.getAttribute("data-theme") === "light";
+      document.body.setAttribute("data-theme", isLight ? "dark" : "light");
+    });
+  }
+
+  window.addEventListener("scroll", () => {
+    const btnTop = document.getElementById("backToTop");
+    const progressBar = document.getElementById("progressBar");
+    if (btnTop) btnTop.style.display = window.scrollY > 300 ? "flex" : "none";
+    if (progressBar) {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      progressBar.style.width = (winScroll / height) * 100 + "%";
+    }
+  });
+  document.getElementById("backToTop")?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+});
+
+// LEITOR DE TEXTO TTS
+window.toggleReader = function(btn, textElementId) {
+  const text = document.getElementById(textElementId).innerText;
+  if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+    btn.innerHTML = '<i class="fa-solid fa-headphones"></i> Ouvir Artigo';
+    return;
+  }
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'pt-PT';
+  utterance.rate = 1.0;
+  utterance.onend = () => { btn.innerHTML = '<i class="fa-solid fa-headphones"></i> Ouvir Artigo'; };
+  window.speechSynthesis.speak(utterance);
+  btn.innerHTML = '<i class="fa-solid fa-stop"></i> Parar Leitura';
+};
