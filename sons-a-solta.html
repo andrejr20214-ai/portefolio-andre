@@ -6,6 +6,114 @@
   <title>Sons à Solta — André Rodrigues</title>
   <link rel="stylesheet" href="style.css">
   <script src="components.js" defer></script>
+  <style>
+    .sons-hero-media {
+      padding: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      max-height: 440px;
+    }
+    .sons-hero-media img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+
+    .sons-carousel-wrap {
+      position: relative;
+      margin-top: 36px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .sons-carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .sons-carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+    .sons-carousel-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      height: 340px;
+      position: relative;
+    }
+    .sons-carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+
+    .sons-carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(10, 10, 12, 0.75);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .sons-carousel-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-50%) scale(1.05);
+    }
+    .sons-carousel-btn.prev { left: 14px; }
+    .sons-carousel-btn.next { right: 14px; }
+
+    .sons-carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.25);
+    }
+    .sons-carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      background: var(--muted);
+      opacity: 0.45;
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+    .sons-carousel-dot.active {
+      background: var(--accent);
+      opacity: 1;
+      transform: scale(1.2);
+    }
+
+    @media (max-width: 768px) {
+      .sons-hero-media,
+      .sons-hero-media img {
+        height: 270px;
+        max-height: 270px;
+      }
+      .sons-carousel-slide {
+        height: 240px;
+      }
+    }
+  </style>
 </head>
 <body>
 <main>
@@ -19,15 +127,15 @@
 
   <section style="padding-top: 0; border-top: none;">
     <div class="wrap">
-      <div class="project-media" style="padding: 0; overflow: hidden;">
-        <img src="https://i.ibb.co/39Fjjd00/IMG-0167.jpg" alt="Apresentação no concurso musical Sons à Solta" style="width: 100%; height: auto; display: block; object-fit: cover;">
+      <div class="project-media sons-hero-media">
+        <img src="https://i.ibb.co/39Fjjd00/IMG-0167.jpg" alt="Apresentação no concurso musical Sons à Solta">
       </div>
 
       <div class="about">
         <div>
           <p class="about-copy">Em julho de 2026, assumi a apresentação da 5.ª edição do concurso musical <strong>"Sons à Solta"</strong>, promovido pela Câmara Municipal de Viseu no âmbito do programa <strong>Viseu Jovem</strong>.</p>
           
-          <p class="about-copy" style="font-size: 19px; color: var(--muted); margin-top: 25px;">A preparação incluiu um <strong>workshop de apresentação com Zé Mágina</strong>, que ajudou a afinar a comunicação em palco, o ritmo de condução e a ligação com o público, antes de avançar para <strong>2 dias de apresentação</strong> dos vários artistas a concurso.</p>
+          <p class="about-copy" style="font-size: 19px; color: var(--muted); margin-top: 25px;">A preparação incluiu um <strong>workshop de apresentação com Zé Mágico</strong>, que ajudou a afinar a comunicação em palco, o ritmo de condução e a ligação com o público, antes de avançar para <strong>2 dias de apresentação</strong> dos vários artistas a concurso.</p>
           
           <p class="about-copy" style="font-size: 19px; color: var(--muted); margin-top: 20px;">Pelo trabalho desenvolvido na apresentação do certame, recebi um <strong>reconhecimento formal atribuído pela Câmara Municipal de Viseu</strong>, somando-se ainda a experiência de projeção e presença ligada ao <strong>palco da Feira de São Mateus</strong>, vitrina central da música e da cultura na cidade.</p>
           
@@ -37,21 +145,89 @@
         </div>
         <div class="facts">
           <div class="fact"><b>Promotor</b><span>Câmara Municipal de Viseu (Viseu Jovem)</span></div>
-          <div class="fact"><b>Formato</b><span>Workshop c/ Zé Mágina · 2 dias de palco</span></div>
+          <div class="fact"><b>Formato</b><span>Workshop c/ Zé Mágico · 2 dias de palco</span></div>
           <div class="fact"><b>Destaque</b><span>Reconhecimento da Câmara · Feira de São Mateus</span></div>
           <div class="fact"><b>Data</b><span>Julho 2026</span></div>
         </div>
       </div>
 
-      <div class="project-gallery">
-        <div><img src="https://i.ibb.co/jZDThhfh/IMG-0179.jpg" alt="Registo do evento Sons à Solta" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;"></div>
-        <div><img src="https://i.ibb.co/kggY5NFL/859a4f84-ac72-4ce5-ab41-2976ffc5ea74.jpg" alt="Momento no palco e ambiente do evento" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;"></div>
-        <div><img src="https://i.ibb.co/Hf527ZFF/IMG-0174.jpg" alt="Apresentação e participação no Sons à Solta" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;"></div>
-        <div><img src="https://i.ibb.co/G3NBZFvd/IMG-0480.jpg" alt="Registo fotográfico da edição Sons à Solta" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;"></div>
-        <div><img src="https://i.ibb.co/Jw2CD1y4/IMG-0514.jpg" alt="Imagem do evento e reconhecimento" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;"></div>
+      <!-- Carrossel inferior -->
+      <div class="sons-carousel-wrap" aria-label="Galeria de imagens do evento Sons à Solta">
+        <button type="button" class="sons-carousel-btn prev" aria-label="Imagem anterior" onclick="moverCarrosselSons(-1)">←</button>
+        <div class="sons-carousel-track" id="sonsCarouselTrack">
+          <div class="sons-carousel-slide">
+            <img src="https://i.ibb.co/jZDThhfh/IMG-0179.jpg" alt="Registo do evento Sons à Solta">
+          </div>
+          <div class="sons-carousel-slide">
+            <img src="https://i.ibb.co/kggY5NFL/859a4f84-ac72-4ce5-ab41-2976ffc5ea74.jpg" alt="Momento no palco e ambiente do evento">
+          </div>
+          <div class="sons-carousel-slide">
+            <img src="https://i.ibb.co/Hf527ZFF/IMG-0174.jpg" alt="Apresentação e participação no Sons à Solta">
+          </div>
+          <div class="sons-carousel-slide">
+            <img src="https://i.ibb.co/G3NBZFvd/IMG-0480.jpg" alt="Registo fotográfico da edição Sons à Solta">
+          </div>
+          <div class="sons-carousel-slide">
+            <img src="https://i.ibb.co/Jw2CD1y4/IMG-0514.jpg" alt="Imagem do evento e reconhecimento">
+          </div>
+        </div>
+        <button type="button" class="sons-carousel-btn next" aria-label="Imagem seguinte" onclick="moverCarrosselSons(1)">→</button>
+        <div class="sons-carousel-dots" id="sonsCarouselDots"></div>
       </div>
     </div>
   </section>
 </main>
+
+<script>
+  (function () {
+    const track = document.getElementById('sonsCarouselTrack');
+    const dotsContainer = document.getElementById('sonsCarouselDots');
+    if (!track || !dotsContainer) return;
+
+    const slides = Array.from(track.children);
+    let currentIndex = 0;
+
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'sons-carousel-dot' + (idx === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Ir para imagem ' + (idx + 1));
+      dot.addEventListener('click', () => irParaSlide(idx));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = Array.from(dotsContainer.children);
+
+    function atualizarDots(index) {
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    }
+
+    function irParaSlide(index) {
+      currentIndex = (index + slides.length) % slides.length;
+      track.scrollTo({
+        left: currentIndex * track.clientWidth,
+        behavior: 'smooth'
+      });
+      atualizarDots(currentIndex);
+    }
+
+    window.moverCarrosselSons = function (delta) {
+      irParaSlide(currentIndex + delta);
+    };
+
+    track.addEventListener('scroll', () => {
+      if (!track.clientWidth) return;
+      const idx = Math.round(track.scrollLeft / track.clientWidth);
+      if (idx !== currentIndex && idx >= 0 && idx < slides.length) {
+        currentIndex = idx;
+        atualizarDots(currentIndex);
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      track.scrollLeft = currentIndex * track.clientWidth;
+    });
+  })();
+</script>
 </body>
 </html>
