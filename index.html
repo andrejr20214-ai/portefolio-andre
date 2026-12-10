@@ -1,31 +1,81 @@
 <!doctype html>
 <html lang="pt-PT">
 <head>
-  <head>
-
-    <!-- Biblioteca Externa de Ícones (Font Awesome) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portefólio pessoal de André Rodrigues — História, comunicação, projetos digitais e cultura.">
-  
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://i.ibb.co/rGx7TDw5/image.png">
+  <link rel="apple-touch-icon" href="https://i.ibb.co/rGx7TDw5/image.png">
+
+  <!-- Biblioteca Externa de Ícones (Font Awesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
   <!-- Open Graph Tags (Para partilha bonita nas Redes Sociais) -->
   <meta property="og:title" content="André Rodrigues — Portefólio">
   <meta property="og:description" content="Estudante de História, comunicação, projetos digitais e cultura.">
-  <meta property="og:image" content="https://via.placeholder.com/1200x630/d7ff4f/080808?text=Andre+Rodrigues+Portefolio"> <!-- Substitua depois por uma imagem sua -->
+  <meta property="og:image" content="https://via.placeholder.com/1200x630/d7ff4f/080808?text=Andre+Rodrigues+Portefolio">
   <meta property="og:type" content="website">
-  
+
   <title>André Rodrigues — Portefólio</title>
   <link rel="stylesheet" href="style.css">
   <script src="components.js" defer></script>
-</head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>André Rodrigues — Portefólio</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="components.js" defer></script>
+
+  <style>
+    .project-locked {
+      position: relative;
+      border: 1px dashed var(--line);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .project-locked:hover {
+      border-color: var(--accent);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .lock-badge i {
+      transition: transform 0.25s ease;
+    }
+    .project-locked:hover .lock-badge i {
+      transform: scale(1.12) rotate(-6deg);
+    }
+    .lock-teaser-btn {
+      margin-top: 20px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+    .lock-teaser-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(215, 255, 79, 0.05);
+    }
+  </style>
 </head>
 <body>
 <main>
@@ -54,6 +104,15 @@
       </div>
     </div>
   </header>
+
+  <section style="padding: 80px 0; border-top: none; text-align: center;">
+    <div class="wrap">
+      <h2 style="font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; letter-spacing: -0.05em; color: var(--text); max-width: 900px; margin: auto; line-height: 1.2;">
+        "A minha maior missão no mundo é ajudar o maior número de pessoas possível."
+      </h2>
+      <div style="width: 60px; height: 4px; background: var(--accent); margin: 30px auto 0; border-radius: 2px;"></div>
+    </div>
+  </section>
 
   <section id="sobre">
     <div class="wrap">
@@ -92,22 +151,25 @@
           <div><div class="tags"><span class="tag">Cultura</span><span class="tag">Apresentação</span></div>
           <a href="sons-a-solta.html" style="display:inline-block; margin-top:20px; font-size:14px; font-weight:700; color:var(--accent);">Ver projeto ↗</a></div>
         </article>
-        <article class="project">
-          <div><span class="num">04 / ESTUDANTES</span><h3>Central do Estudante</h3><p>Conceito de plataforma digital para reunir informação útil sobre educação, acesso ao ensino superior e vida académica[cite: 3].</p></div>
-          <div><div class="tags"><span class="tag">UX</span><span class="tag">Informação</span><span class="tag">Web</span></div>
-          <a href="central-do-estudante.html" style="display:inline-block; margin-top:20px; font-size:14px; font-weight:700; color:var(--accent);">Ver projeto ↗</a></div>
+        <article class="project project-locked" aria-label="Projeto 04 bloqueado em preparação">
+          <div>
+            <div class="lock-badge"><i class="fa-solid fa-lock" aria-hidden="true"></i> Em preparação</div>
+            <span class="num">04 / ???</span>
+            <h3>Arquivo Confidencial</h3>
+            <p id="lockedProjectMsg">Ainda não existe — está a ser preparado. Uma nova etapa ligada ao jornalismo está a ganhar forma nos bastidores...</p>
+          </div>
+          <div>
+            <div class="tags"><span class="tag">Mistério</span><span class="tag">Jornalismo</span><span class="tag">Em breve</span></div>
+            <button type="button" class="lock-teaser-btn" onclick="alternarPistaJornalismo(this)">
+              <i class="fa-solid fa-key" aria-hidden="true"></i> Pedir pista
+            </button>
+          </div>
         </article>
       </div>
     </div>
-<section id="experiencia">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Experiência<br>Profissional.</h2>
-        <p>O meu percurso cruza comunicação institucional, projetos editoriais, associativismo e ensino.</p>
-      </div>
-      
-      <!-- A lista de experiências com ID -->
-      <section id="experiencia">
+  </section>
+
+  <section id="experiencia">
     <div class="wrap">
       <div class="section-head">
         <h2>Experiência<br>Profissional.</h2>
@@ -221,6 +283,16 @@
     </div>
   </section>
 
+  <section id="educacao">
+    <div class="wrap">
+      <div class="section-head"><h2>Formação<br>Académica.</h2><p>O meu percurso de estudos.</p></div>
+      <div class="timeline">
+        <div class="item"><small>SETEMBRO DE 2025 — JUNHO DE 2028</small><h3>Licenciatura em História</h3><p>Faculdade de Letras da Universidade de Lisboa .</p></div>
+        <div class="item"><small>SETEMBRO DE 2023 — JUNHO DE 2025</small><h3>Ensino Secundário, Línguas e Humanidades</h3><p>Escola Secundária Viriato .</p></div>
+      </div>
+    </div>
+  </section>
+
   <section id="competencias">
     <div class="wrap">
       <div class="section-head"><h2>O que<br>faço.</h2><p>Competências, ferramentas e línguas.</p></div>
@@ -239,7 +311,23 @@
     </div>
   </section>
 
-    <script>
+  <script>
+    const pistasJornalismo = [
+      "Ainda não existe — está a ser preparado. Uma nova etapa ligada ao jornalismo está a ganhar forma nos bastidores...",
+      "Pista 1/2: Apontamentos de campo, perguntas por fazer e histórias reais que merecem ser contadas com rigor.",
+      "Pista 2/2: A chave ainda não abriu... quando o projeto nascer, o cadeado sai."
+    ];
+    let indicePista = 0;
+
+    function alternarPistaJornalismo(btn) {
+      indicePista = (indicePista + 1) % pistasJornalismo.length;
+      const msg = document.getElementById('lockedProjectMsg');
+      if (msg) msg.textContent = pistasJornalismo[indicePista];
+      btn.innerHTML = indicePista === pistasJornalismo.length - 1
+        ? '<i class="fa-solid fa-lock" aria-hidden="true"></i> Voltar ao início'
+        : '<i class="fa-solid fa-key" aria-hidden="true"></i> Próxima pista';
+    }
+
     if (window.netlifyIdentity) {
       window.netlifyIdentity.on("init", user => {
         if (!user) {
@@ -250,8 +338,6 @@
       });
     }
   </script>
-</body>
-</html>
 </main>
 </body>
 </html>
