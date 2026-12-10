@@ -5,7 +5,6 @@ fontAwesome.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/cs
 document.head.appendChild(fontAwesome);
 
 document.addEventListener("DOMContentLoaded", () => {
-  
   // ECRÃ DE CARREGAMENTO
   const preloaderHTML = `
   <div id="preloader">
@@ -26,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const counterEl = document.getElementById('loaderCounter');
   const textEl = document.getElementById('loaderText');
   const interval = setInterval(() => {
-    count += Math.floor(Math.random() * 15) + 5; 
+    count += Math.floor(Math.random() * 15) + 5;
     if (count >= 100) count = 100;
     if (counterEl) counterEl.innerText = count + "%";
     if (count > 25 && count < 60) textEl.innerText = words[0];
@@ -34,26 +33,34 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (count >= 90) textEl.innerText = words[2];
     if (count === 100) {
       clearInterval(interval);
-      setTimeout(() => { const p = document.getElementById('preloader'); if(p) p.classList.add('preloader-hidden'); }, 300); 
+      setTimeout(() => {
+        const p = document.getElementById('preloader');
+        if (p) p.classList.add('preloader-hidden');
+      }, 300);
     }
-  }, 60); 
+  }, 60);
 
-  // MENU (Com a estrutura limpa para o Submenu "Mais")
+  // MENU (Estrutura original com AR., novas secções e centragem)
   const navHTML = `
-  <nav aria-label="Navegação Principal">
+  <nav aria-label="Navegação Principal" class="ar-nav-centered">
     <a class="brand" href="index.html">AR<span>.</span></a>
-    <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
-    
+    <button class="mobile-toggle" aria-label="Abrir ou fechar menu"><i class="fa-solid fa-bars"></i></button>
+
     <div class="links">
       <a href="sobre.html">Sobre</a>
       <a href="index.html#projetos">Projetos</a>
+      <a href="index.html#experiencia">Experiência</a>
+      <a href="index.html#educacao">Académica</a>
+      <a href="index.html#certificados">Certificados</a>
+      <a href="index.html#publicacoes">Publicações</a>
       <a href="caderno.html">Caderno</a>
       <a href="servicos.html">Serviços</a>
-      
-      <!-- SUBMENU (Limpo, sem estilos misturados) -->
+
+      <!-- SUBMENU -->
       <div class="nav-dropdown">
         <a style="cursor: pointer;">Mais <i class="fa-solid fa-chevron-down" style="font-size: 10px; margin-left:4px;"></i></a>
         <div class="nav-dropdown-content">
+          <a href="index.html#competencias">Competências</a>
           <a href="infografico.html">Números</a>
           <a href="palestras-e-voz.html">Voz & Oratória</a>
           <a href="impacto-cidadania.html">Cidadania</a>
@@ -62,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       </div>
 
-      <!-- Novo Botão Visível de Pesquisa/Menu Rápido -->
+      <!-- Botão Visível de Pesquisa/Menu Rápido -->
       <button id="searchTrigger" class="nav-search-trigger" title="Pesquisa Rápida (Cmd + K)" aria-label="Abrir Menu de Pesquisa">
         <i class="fa-solid fa-magnifying-glass"></i>
       </button>
@@ -74,7 +81,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const footerHTML = `
   <footer class="wrap">
     <h3 style="font-size:15px;margin-bottom:10px;">Desenvolvido por André Rodrigues</h3>
-    </div>
     <div class="footer-content">
       <div><span style="display:block; color:#fff; font-size:16px; font-weight:700; margin-bottom:5px;">André Rodrigues</span><span>© 2026 · Portugal</span></div>
       <div class="social-links">
@@ -100,9 +106,9 @@ document.addEventListener("DOMContentLoaded", () => {
   <div id="customCursor"></div>
   <div id="progressBar"></div>
   <button id="backToTop" class="btn-top" aria-label="Voltar ao topo"><i class="fa-solid fa-arrow-up"></i></button>
-  
+
   <div id="quoteShareTooltip"><i class="fa-brands fa-x-twitter"></i> Partilhar Citação</div>
-  
+
   <!-- Menu CMD+K -->
   <div class="cmd-palette" id="cmdPalette">
     <div class="cmd-content">
@@ -111,19 +117,27 @@ document.addEventListener("DOMContentLoaded", () => {
         <li><a href="index.html"><i class="fa-solid fa-house"></i> Página Inicial</a></li>
         <li><a href="sobre.html"><i class="fa-solid fa-user"></i> Sobre Mim & Testemunhos</a></li>
         <li><a href="index.html#projetos"><i class="fa-solid fa-folder-open"></i> Projetos em Destaque</a></li>
+        <li><a href="index.html#experiencia"><i class="fa-solid fa-briefcase"></i> Experiência Profissional</a></li>
+        <li><a href="index.html#educacao"><i class="fa-solid fa-graduation-cap"></i> Experiência Académica</a></li>
+        <li><a href="index.html#certificados"><i class="fa-solid fa-certificate"></i> Licenças e Certificações</a></li>
+        <li><a href="index.html#publicacoes"><i class="fa-solid fa-newspaper"></i> Publicações</a></li>
+        <li><a href="index.html#competencias"><i class="fa-solid fa-wand-magic-sparkles"></i> Competências e Línguas</a></li>
         <li><a href="caderno.html"><i class="fa-solid fa-pen-nib"></i> O Caderno (Artigos)</a></li>
         <li><a href="voz-propria.html"><i class="fa-solid fa-microphone"></i> Podcast Voz Própria</a></li>
         <li><a href="contacto.html"><i class="fa-solid fa-envelope"></i> Entrar em Contacto</a></li>
       </ul>
     </div>
   </div>
-  
+
   <div id="secretMessage" style="position:fixed; top:50%; left:50%; transform:translate(-50%, -50%) scale(0.8); background:var(--accent); color:#000; padding:40px; border-radius:24px; z-index:9999999; text-align:center; opacity:0; pointer-events:none; transition:0.3s; box-shadow:0 20px 50px rgba(215,255,79,0.4);">
     <h2 style="font-size:32px; margin-bottom:10px;">Encontrou o Segredo! 🕵️‍♂️</h2>
     <p style="font-size:18px; font-weight:700;">"Estudar a história é a coisa mais intrigante e fascinante que pode haver."</p>
     <button onclick="document.getElementById('secretMessage').style.opacity='0'; setTimeout(()=>document.getElementById('secretMessage').style.pointerEvents='none', 300)" style="margin-top:20px; background:#000; color:#fff; border:none; padding:10px 20px; border-radius:999px; cursor:pointer; font-weight:bold;">Fantástico</button>
   </div>
   `;
+
+  // Remove qualquer <nav> duplicado antigo dentro do HTML antes de inserir o do components.js
+  document.querySelectorAll("nav").forEach(n => n.remove());
 
   document.body.insertAdjacentHTML("afterbegin", navHTML);
   document.body.insertAdjacentHTML("beforeend", shareHTML);
@@ -143,7 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // CURSOR MAGNÉTICO
   const cursor = document.getElementById("customCursor");
-  if(cursor) {
+  if (cursor) {
     document.addEventListener("mousemove", (e) => {
       cursor.style.left = e.clientX + "px";
       cursor.style.top = e.clientY + "px";
@@ -163,14 +177,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const selection = window.getSelection();
     const text = selection.toString().trim();
     const tooltip = document.getElementById('quoteShareTooltip');
-    
-    if(text.length > 0 && tooltip) {
+
+    if (text.length > 0 && tooltip) {
       const range = selection.getRangeAt(0);
       const rect = range.getBoundingClientRect();
       tooltip.style.left = rect.left + (rect.width / 2) + 'px';
       tooltip.style.top = (rect.top + window.scrollY - 15) + 'px';
       tooltip.classList.add('show');
-      
+
       tooltip.onclick = () => {
         const tweetUrl = `https://twitter.com/intent/tweet?text="${encodeURIComponent(text)}" — André Rodrigues&url=${encodeURIComponent(window.location.href)}`;
         window.open(tweetUrl, '_blank');
@@ -180,28 +194,40 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // --- LÓGICA DO MENU CMD+K (ATALHO + BOTÃO VISÍVEL) ---
+  // --- LÓGICA DO MENU CMD+K (ATALHO + BOTÃO VISÍVEL + FILTRO) ---
   const cmdPalette = document.getElementById("cmdPalette");
+  const cmdInput = document.getElementById("cmdInput");
   const searchTrigger = document.getElementById("searchTrigger");
 
   const toggleCmdPalette = () => {
-    if(cmdPalette) {
+    if (cmdPalette) {
       cmdPalette.classList.toggle("active");
-      if(cmdPalette.classList.contains("active")) {
-        setTimeout(() => document.getElementById("cmdInput").focus(), 100);
+      if (cmdPalette.classList.contains("active")) {
+        if (cmdInput) {
+          cmdInput.value = "";
+          cmdPalette.querySelectorAll(".cmd-list li").forEach(li => (li.style.display = ""));
+        }
+        setTimeout(() => cmdInput && cmdInput.focus(), 100);
       }
     }
   };
 
-  // Abrir com o botão da lupa no menu
-  if(searchTrigger) {
+  if (cmdInput && cmdPalette) {
+    cmdInput.addEventListener("input", () => {
+      const term = cmdInput.value.trim().toLowerCase();
+      cmdPalette.querySelectorAll(".cmd-list li").forEach(li => {
+        li.style.display = li.innerText.toLowerCase().includes(term) ? "" : "none";
+      });
+    });
+  }
+
+  if (searchTrigger) {
     searchTrigger.addEventListener("click", toggleCmdPalette);
   }
 
-  // Abrir com o atalho do teclado (Cmd+K ou Ctrl+K) e fechar com ESC
   document.addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key === "k") {
-      e.preventDefault(); 
+      e.preventDefault();
       toggleCmdPalette();
     }
     if (e.key === "Escape" && cmdPalette) {
@@ -209,10 +235,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Fechar clicando fora da caixa
-  if(cmdPalette) {
-    cmdPalette.addEventListener("click", (e) => { 
-      if(e.target === cmdPalette) cmdPalette.classList.remove("active"); 
+  if (cmdPalette) {
+    cmdPalette.addEventListener("click", (e) => {
+      if (e.target === cmdPalette) cmdPalette.classList.remove("active");
     });
   }
 
@@ -220,28 +245,30 @@ document.addEventListener("DOMContentLoaded", () => {
   let secretCode = "historia";
   let inputBuffer = "";
   document.addEventListener("keydown", (e) => {
-    if(e.target.tagName.toLowerCase() === 'input' || e.target.tagName.toLowerCase() === 'textarea') return;
+    if (e.target.tagName.toLowerCase() === 'input' || e.target.tagName.toLowerCase() === 'textarea') return;
     inputBuffer += e.key.toLowerCase();
-    if(inputBuffer.length > secretCode.length) inputBuffer = inputBuffer.substring(inputBuffer.length - secretCode.length);
-    if(inputBuffer === secretCode) {
+    if (inputBuffer.length > secretCode.length) inputBuffer = inputBuffer.substring(inputBuffer.length - secretCode.length);
+    if (inputBuffer === secretCode) {
       const msg = document.getElementById('secretMessage');
       msg.style.opacity = "1";
       msg.style.pointerEvents = "all";
       msg.style.transform = "translate(-50%, -50%) scale(1)";
-      inputBuffer = ""; 
+      inputBuffer = "";
     }
   });
 
   // MENUS E SCROLL
   const mobileBtn = document.querySelector('.mobile-toggle');
   const navLinks = document.querySelector('.links');
-  if(mobileBtn) mobileBtn.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+  if (mobileBtn) mobileBtn.addEventListener('click', () => { navLinks.classList.toggle('active'); });
   document.querySelectorAll('.links a, .links button').forEach(link => {
-    link.addEventListener('click', () => { if (navLinks && navLinks.classList.contains('active')) navLinks.classList.remove('active'); });
+    link.addEventListener('click', () => {
+      if (navLinks && navLinks.classList.contains('active')) navLinks.classList.remove('active');
+    });
   });
 
   const themeToggle = document.getElementById("themeToggle");
-  if(themeToggle) {
+  if (themeToggle) {
     themeToggle.addEventListener("click", () => {
       const isLight = document.body.getAttribute("data-theme") === "light";
       document.body.setAttribute("data-theme", isLight ? "dark" : "light");
@@ -251,14 +278,14 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", () => {
     const btnTop = document.getElementById("backToTop");
     const progressBar = document.getElementById("progressBar");
-    if(btnTop) btnTop.style.display = window.scrollY > 300 ? "flex" : "none";
-    if(progressBar) {
+    if (btnTop) btnTop.style.display = window.scrollY > 300 ? "flex" : "none";
+    if (progressBar) {
       const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
       const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
       progressBar.style.width = (winScroll / height) * 100 + "%";
     }
   });
-  document.getElementById("backToTop")?.addEventListener("click", () => window.scrollTo({top: 0, behavior: "smooth"}));
+  document.getElementById("backToTop")?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 });
 
 // LEITOR DE TEXTO TTS
@@ -271,7 +298,7 @@ window.toggleReader = function(btn, textElementId) {
   }
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'pt-PT';
-  utterance.rate = 1.0; 
+  utterance.rate = 1.0;
   utterance.onend = () => { btn.innerHTML = '<i class="fa-solid fa-headphones"></i> Ouvir Artigo'; };
   window.speechSynthesis.speak(utterance);
   btn.innerHTML = '<i class="fa-solid fa-stop"></i> Parar Leitura';
